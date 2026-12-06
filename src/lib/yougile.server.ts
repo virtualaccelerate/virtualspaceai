@@ -486,7 +486,7 @@ export async function syncAllYouGileSources() {
   let synced = 0;
   let failed = 0;
   // A fresh budget per source: one slow or failing workspace never starves the others.
-  for (const source of (data ?? []) as Source[]) {
+  for (const source of (data ?? []) as unknown as Source[]) {
     try { await syncSource(source, createYouGileRequest({ budgetMs: BACKGROUND_BUDGET_MS })); synced++; } catch { failed++; }
   }
   return { synced, failed };
